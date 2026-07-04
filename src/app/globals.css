@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens — carbon black + electric volt ──────────────────── */
+:root {
+  --void: #050607;
+  --panel: #0a0c0d;
+  --ink: #e7eae4;
+  --dim: #9aa39e;
+  --volt: #c8f169;
+  --ice: #6fe0d8;
+  --line: rgba(231, 234, 228, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--void);
+  color: var(--ink);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(200, 241, 105, 0.25);
+  color: var(--ink);
+}
+
+/* Accessible focus states */
+:focus-visible {
+  outline: 2px solid var(--volt);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ── Fine film-grain overlay (pure SVG, ~0 bytes network) ──────────── */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Subtle CRT scanlines — the hi-fi layer ────────────────────────── */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 59;
+  pointer-events: none;
+  opacity: 0.35;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.09) 3px,
+    rgba(0, 0, 0, 0.09) 4px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain::after {
+    display: none;
+  }
+}
+
+/* ── Outlined display text (the surname treatment) ─────────────────── */
+.text-outline {
+  -webkit-text-stroke: 1.5px rgba(231, 234, 228, 0.55);
+  color: transparent;
+}
+
+/* ── Hairline rules ────────────────────────────────────────────────── */
+.rule {
+  background: linear-gradient(90deg, transparent, var(--line) 18%, var(--line) 82%, transparent);
+  height: 1px;
+}
+
+/* ── Volt glow utilities ───────────────────────────────────────────── */
+.glow-dot {
+  box-shadow: 0 0 12px 2px rgba(200, 241, 105, 0.5);
+}
+
+.text-glow {
+  text-shadow: 0 0 40px rgba(200, 241, 105, 0.18);
+}
+
+/* Chapter overlays need to stay readable over the 3D world */
+.chapter-scrim {
+  text-shadow:
+    0 1px 24px rgba(5, 6, 7, 0.9),
+    0 0 60px rgba(5, 6, 7, 0.7);
+}
+
+/* ── Cut-corner geometry for buttons & badges (sci-fi silhouette) ──── */
+.clip-corners {
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+}
+
+/* Subtle underline sweep for inline links */
+.link-sweep {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-sweep:hover,
+.link-sweep:focus-visible {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link-sweep {
+    transition: none;
+  }
+}
