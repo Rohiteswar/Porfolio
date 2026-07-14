@@ -120,7 +120,7 @@ export const site = {
         id: "now",
         year: "Today",
         title: "Now",
-        body: "Applied AI + full-stack engineer. I ship LLM agents that debug production data pipelines — MCP servers, RAG over live logs and metadata, evals and guardrails — cutting incident diagnosis from ~40 minutes to under 2. Underneath: high-throughput backends, payments infrastructure, and on-chain systems. What comes next lives where agents meet real infrastructure, and I'm looking for the teams building there.",
+        body: "Applied AI + data engineer. I work on an in-house data ingestion platform and built the LLM agent that debugs it — when a pipeline fails, the agent reads the metadata and logs and points to the exact spot. Forty minutes of digging became two or three. Underneath it all: high-throughput backends, payments infrastructure, and on-chain systems. What comes next lives where agents meet real infrastructure, and I'm looking for the teams building there.",
       },
     ],
   },
@@ -135,6 +135,7 @@ export const site = {
         label: "AI / LLM Systems",
         items: [
           "LLM agents",
+          "LangChain",
           "MCP servers",
           "RAG pipelines",
           "Vector search",
@@ -195,10 +196,10 @@ export const site = {
     projects: [
       {
         index: "01",
-        title: "Pipeline-Debugging LLM Agent",
+        title: "L1 Agent for Data-Pipeline Operations",
         description:
-          "A production operations-support agent that pinpoints exactly where a data ingestion pipeline failed. A Python MCP server exposes pipeline operations as agent-callable tools; RAG ingestion feeds live logs, metadata tables, and database records into its retrieval index. Hardened with evals, context engineering, LLM tracing, and input guardrails — cutting incident diagnosis from ~40 minutes to 1–2. Anonymized by design: systems, not logos.",
-        tags: ["Python", "MCP", "RAG", "LLM agents", "Evals", "Guardrails"],
+          "An operations agent that tells engineers exactly where an ingestion job failed. A Python MCP server connects it to the platform's job metadata, connection details, and logs; caching keeps token costs down. Tested with evals and fitted with input guardrails before rollout. Debugging that took ~40 minutes now takes 2–3. Anonymized by design: systems, not logos.",
+        tags: ["Python", "LangChain", "MCP", "RAG", "LLM agents", "Evals", "Guardrails"],
         links: [],
       },
       {
