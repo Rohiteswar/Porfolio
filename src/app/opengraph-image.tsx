@@ -59,7 +59,7 @@ export default async function Image() {
             textTransform: "uppercase",
           }}
         >
-          [ AI × Blockchain Engineer ]
+          [ Applied AI × Full-Stack Engineer ]
         </div>
         <div
           style={{

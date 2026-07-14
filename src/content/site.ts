@@ -13,30 +13,33 @@ export const site = {
   name: "Rohiteswar Velagapudi",
   shortName: "Rohiteswar",
   monogram: "RV",
-  jobTitle: "AI & Blockchain Engineer",
+  jobTitle: "Applied AI & Full-Stack Engineer",
   location: "San Francisco Bay Area",
 
   /** <title> + meta description */
-  title: "Rohiteswar Velagapudi — AI & Blockchain Engineer",
+  title: "Rohiteswar Velagapudi — Applied AI & Full-Stack Engineer",
   description:
-    "Engineer at the intersection of AI, blockchain, and hardware-inspired thinking. High-throughput backends, payments & trading infrastructure, and on-chain systems on Solana — a life story told in seven chapters.",
+    "Engineer building LLM agents that do real operational work — MCP servers, RAG pipelines, evals and guardrails — on top of high-throughput backends, payments infrastructure, and on-chain systems. A life story told in seven chapters.",
   keywords: [
     "Rohiteswar Velagapudi",
-    "AI engineer San Francisco",
-    "Blockchain engineer Bay Area",
+    "Applied AI engineer San Francisco",
+    "AI engineer Bay Area",
     "AI engineer",
+    "LLM agents",
+    "MCP servers",
+    "RAG",
+    "LLM evals",
+    "Full-stack engineer",
+    "TypeScript",
+    "Python",
+    "Rust",
+    "Payments infrastructure",
     "Blockchain engineer",
     "Solana",
-    "Rust",
-    "TypeScript",
-    "Payments infrastructure",
-    "Trading systems",
-    "MCP",
-    "Full-stack engineer",
   ],
 
   /** The ONLY résumé access point, per design. */
-  resumeUrl: "https://clickda.sh/Resume",
+  resumeUrl: "https://clickda.sh/Rohiteswar",
 
   contact: {
     email: "rohiteswar.hire@gmail.com",
@@ -47,12 +50,12 @@ export const site = {
   },
 
   hero: {
-    kicker: "AI × Blockchain × a lifelong respect for machines",
+    kicker: "AI × Full-Stack × a lifelong respect for machines",
     /** One-line identity statement under the name. */
     tagline:
-      "I build high-throughput backends, payments and trading infrastructure, and on-chain systems — an engineer shaped by robots, sharpened by code.",
+      "I build LLM agents that do real operational work — and the full-stack, high-throughput infrastructure they run on. An engineer shaped by robots, sharpened by code.",
     availability:
-      "Open to AI × Blockchain · AI × Full-Stack · AI Engineering roles",
+      "Open to Applied AI · AI Infrastructure · Full-Stack + AI roles",
     /** Shown in the macOS-style chip that follows the cursor over the name. */
     cursorTag: "~ lives in san francisco",
     scrollPrompt: "Scroll — the story starts with a curious kid",
@@ -117,7 +120,7 @@ export const site = {
         id: "now",
         year: "Today",
         title: "Now",
-        body: "Blockchain + AI engineer. I build high-throughput backends, payments and trading infrastructure, and on-chain systems — with open-source contributions to Alchemy's MCP server. What comes next lives at the seam of AI and blockchain, and I'm looking for the teams building there.",
+        body: "Applied AI + full-stack engineer. I ship LLM agents that debug production data pipelines — MCP servers, RAG over live logs and metadata, evals and guardrails — cutting incident diagnosis from ~40 minutes to under 2. Underneath: high-throughput backends, payments infrastructure, and on-chain systems. What comes next lives where agents meet real infrastructure, and I'm looking for the teams building there.",
       },
     ],
   },
@@ -129,8 +132,21 @@ export const site = {
       "Plain and technical. The poetry stays in the story — this is the toolbox.",
     groups: [
       {
+        label: "AI / LLM Systems",
+        items: [
+          "LLM agents",
+          "MCP servers",
+          "RAG pipelines",
+          "Vector search",
+          "Evals",
+          "Context engineering",
+          "Guardrails",
+          "LLM observability & tracing",
+        ],
+      },
+      {
         label: "Languages",
-        items: ["TypeScript", "Rust", "Solidity", "Python", "C++", "Go"],
+        items: ["Python", "TypeScript", "Rust", "Go", "Solidity", "C++"],
       },
       {
         label: "Web / Full-Stack",
@@ -162,6 +178,8 @@ export const site = {
       {
         label: "Focus Areas",
         items: [
+          "AI agents for operations",
+          "Data pipelines",
           "Payments infrastructure",
           "Trading / exchange systems",
           "High-throughput backends",
@@ -177,13 +195,11 @@ export const site = {
     projects: [
       {
         index: "01",
-        title: "On-chain Orderbook DEX",
+        title: "Pipeline-Debugging LLM Agent",
         description:
-          "A fully on-chain order-book decentralized exchange on Solana, written natively with Pinocchio. Ships with a WebSocket indexer, a Postgres backend, a REST API, and a published npm SDK.",
-        tags: ["Solana", "Rust", "Pinocchio", "WebSockets", "PostgreSQL", "npm SDK"],
-        links: [
-          { label: "Live Demo", url: "https://p2p-three-sigma.vercel.app/" },
-        ],
+          "A production operations-support agent that pinpoints exactly where a data ingestion pipeline failed. A Python MCP server exposes pipeline operations as agent-callable tools; RAG ingestion feeds live logs, metadata tables, and database records into its retrieval index. Hardened with evals, context engineering, LLM tracing, and input guardrails — cutting incident diagnosis from ~40 minutes to 1–2. Anonymized by design: systems, not logos.",
+        tags: ["Python", "MCP", "RAG", "LLM agents", "Evals", "Guardrails"],
+        links: [],
       },
       {
         index: "02",
@@ -214,6 +230,16 @@ export const site = {
         tags: ["Rust", "Node.js", "Kafka", "Redis", "Kubernetes", "99.9% uptime"],
         links: [],
       },
+      {
+        index: "05",
+        title: "On-chain Orderbook DEX",
+        description:
+          "A fully on-chain order-book decentralized exchange on Solana, written natively with Pinocchio. Ships with a WebSocket indexer, a Postgres backend, a REST API, and a published npm SDK.",
+        tags: ["Solana", "Rust", "Pinocchio", "WebSockets", "PostgreSQL", "npm SDK"],
+        links: [
+          { label: "Live Demo", url: "https://p2p-three-sigma.vercel.app/" },
+        ],
+      },
     ],
   },
 
@@ -238,7 +264,7 @@ export const site = {
 
   contactSection: {
     heading: "Contact",
-    lede: "The next chapter gets written with a team. If you're building at the seam of AI and blockchain — or need someone who treats payments infrastructure like a craft — let's talk.",
+    lede: "The next chapter gets written with a team. If you're putting LLM agents to work on real infrastructure — or need someone who treats production systems like a craft — let's talk.",
   },
 } as const;
 
